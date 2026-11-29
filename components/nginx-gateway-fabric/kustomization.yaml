@@ -11,7 +11,7 @@ helmCharts:
   includeCRDs: true
   releaseName: nginx-gateway
   namespace: nginx-gateway
-  version: 2.9.0
+  version: 2.9.1
   repo: oci://ghcr.io/nginx/charts
   valuesInline:
     nginxGateway:
