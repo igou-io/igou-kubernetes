@@ -1,0 +1,26 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: scratch-reaper
+  namespace: scratch
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: scratch-reaper
+  policyTypes:
+    - Ingress
+    - Egress
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 10.43.0.1/32
+      ports:
+        - protocol: TCP
+          port: 443
+    - to:
+        - ipBlock:
+            cidr: 192.129.238.44/32
+      ports:
+        - protocol: TCP
+          port: 6443

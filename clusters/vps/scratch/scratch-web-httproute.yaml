@@ -1,0 +1,28 @@
+---
+# Exact hostnames on other routes (igou.io, www, gotify) take precedence over
+# this wildcard; any other <slug>.igou.io lands on scratch-web.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: scratch-web
+  namespace: scratch
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: public
+      namespace: nginx-gateway
+      sectionName: https
+  hostnames:
+    - '*.igou.io'
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - group: ''
+          kind: Service
+          name: scratch-web
+          port: 80
+          weight: 1

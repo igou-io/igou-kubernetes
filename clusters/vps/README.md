@@ -26,6 +26,11 @@ Connect, MetalLB and monitoring servers remain off-host. Do not include `groups/
 - `gateway-api/`: mirrored TLS ExternalSecret, public Gateway and redirects.
 - `igou-io/` and `gotify/`: application Deployments, Services, HTTPRoutes,
   NetworkPolicies, and Gotify's local PVC/ExternalSecret.
+- `scratch/`: temporary static apps at `<slug>.igou.io` through one wildcard
+  HTTPRoute. Apps are labeled ConfigMaps (and optional basic-auth Secrets)
+  published directly by the `scratch-app` skill, never committed here. A sidecar
+  syncs them into nginx; the hourly `scratch-reaper` deletes them at their
+  `scratch.igou.io/expires-at` (at most 30 days after creation).
 - `migration/`: one-time Gotify restoration Job, excluded from the normal root.
   It refuses a nonempty destination and mounts only protected staged Gotify data.
 

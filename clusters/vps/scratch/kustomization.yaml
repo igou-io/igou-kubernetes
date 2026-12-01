@@ -1,0 +1,32 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: scratch
+
+resources:
+  - scratch-resourcequota.yaml
+  - scratch-web-serviceaccount.yaml
+  - scratch-web-role.yaml
+  - scratch-web-rolebinding.yaml
+  - scratch-web-networkpolicy.yaml
+  - scratch-web-deployment.yaml
+  - scratch-web-service.yaml
+  - scratch-web-httproute.yaml
+  - scratch-reaper-serviceaccount.yaml
+  - scratch-reaper-role.yaml
+  - scratch-reaper-rolebinding.yaml
+  - scratch-reaper-networkpolicy.yaml
+  - scratch-reaper-cronjob.yaml
+  - scratch-publisher-serviceaccount.yaml
+  - scratch-publisher-role.yaml
+  - scratch-publisher-rolebinding.yaml
+  - scratch-publisher-token-secret.yaml
+
+configMapGenerator:
+  - name: scratch-web-nginx
+    files:
+      - default.conf
+  - name: scratch-reaper
+    files:
+      - reaper.py

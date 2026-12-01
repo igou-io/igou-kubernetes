@@ -1,0 +1,12 @@
+---
+# Bounds forgotten apps. Counts include kube-root-ca.crt, the generated
+# nginx/reaper ConfigMaps and the publisher token Secret.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: scratch
+  namespace: scratch
+spec:
+  hard:
+    count/configmaps: '30'
+    count/secrets: '30'
