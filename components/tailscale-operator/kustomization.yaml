@@ -9,7 +9,7 @@ helmCharts:
   includeCRDs: true
   releaseName: tailscale
   namespace: tailscale
-  version: 1.104.7
+  version: 1.106.3
   repo: https://pkgs.tailscale.com/helmcharts
   valuesInline:
     # OAuth credentials come from the operator-oauth ExternalSecret, not
