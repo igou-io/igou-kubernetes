@@ -18,9 +18,9 @@ spec:
     organizations:
       - Igou
   privateKey:
-    size: 4096
-    algorithm: RSA
-    encoding: PKCS1
+    size: 384
+    algorithm: ECDSA
+    encoding: PKCS8
     rotationPolicy: Always
   dnsNames:
     - "*.lan.igou.systems"
