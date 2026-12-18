@@ -1,6 +1,7 @@
 # RHACS secured cluster
 
-Connects rk8s to the existing ACS 4.11.6 Central on OCP. The official
+Connects rk8s to the existing ACS Central on OCP. Keep the operator chart on
+Central's version (5.0.2). The official
 `rhacs-operator` Helm chart manages the `rk8s` SecuredCluster; the historical
 directory name is retained. `rhacs-secured-cluster` in
 `clusters/internal/values.yaml` adopts this component at sync wave 20.
