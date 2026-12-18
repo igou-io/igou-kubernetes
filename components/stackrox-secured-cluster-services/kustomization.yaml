@@ -12,6 +12,6 @@ helmCharts:
     includeCRDs: true
     releaseName: rhacs-operator
     namespace: stackrox
-    version: 4.11.6
+    version: 5.0.2
     repo: https://mirror.openshift.com/pub/rhacs/charts/
     valuesFile: values.yaml
