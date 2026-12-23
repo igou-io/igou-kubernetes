@@ -36,5 +36,8 @@ helmCharts:
           memory: 32Mi
         limits:
           memory: 128Mi
-      extraArgs:
+      # Chart v6+ emits these flags from defaultArgs; node_exporter rejects
+      # a repeated flag, so override the defaults here, not via extraArgs.
+      defaultArgs:
         - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|var/lib/docker/.+|var/lib/containers/.+|var/lib/kubelet/.+|var/lib/rancher/k3s/.+)($|/)
+        - --collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs|erofs)$
